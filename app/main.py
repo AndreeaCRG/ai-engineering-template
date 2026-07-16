@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 
 from app.api.routes import router
+from app.core.config import get_settings
+
+settings = get_settings()
 
 app = FastAPI(
-    title="AI Engineering Template",
-    version="0.1.0",
+    title=settings.app_name,
+    version=settings.app_version,
+    debug=settings.debug,
 )
 
 app.include_router(router)
